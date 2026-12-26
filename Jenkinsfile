@@ -3,15 +3,14 @@ agent any
 options { skipDefaultCheckout(true) }
 triggers { pollSCM('H/5 * * * *') }
 environment {
-IMAGE_SERVER = 'youruser/mern-server' // A adapter
-IMAGE_CLIENT = 'youruser/mern-client' // A adapter
+IMAGE_SERVER = 'mohamedamineselmi/mern-server'
+IMAGE_CLIENT = 'mohamedamineselmi/mern-client'
 }
 stages {
 stage('Checkout') {
 steps {
 git branch: 'main',
-url: 'git@gitlab.com/yourgroup/yourrepo.git',
-credentialsId: 'gitlab_ssh'
+url: 'https://github.com/Mohamed-Selmi/mern-appTP2Devops',
 }
 }
 stage('SERVER : build, scan, push') {
